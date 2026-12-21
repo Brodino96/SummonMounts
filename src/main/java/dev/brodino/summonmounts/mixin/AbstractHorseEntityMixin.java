@@ -11,6 +11,7 @@ import net.minecraft.entity.passive.AbstractHorseEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.util.registry.Registry;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -64,5 +65,10 @@ public abstract class AbstractHorseEntityMixin {
             Utils.notifyPlayer(player, Text.translatable("feedback.summonmounts.mount.cannot_mount"));
             ci.cancel();
         }
+    }
+
+    @Inject(method = "initAttributes", at = @At("TAIL"))
+    public void summonmounts$replaceAttributes(Random random, CallbackInfo ci) {
+
     }
 }

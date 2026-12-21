@@ -2,12 +2,15 @@ package dev.brodino.summonmounts.mount;
 
 import dev.brodino.summonmounts.SummonMounts;
 import dev.brodino.summonmounts.Utils;
+import dev.brodino.summonmounts.config.data.MountEntry;
 import dev.brodino.summonmounts.items.OcarinaItem;
 import dev.brodino.summonmounts.network.NetworkManager;
 import dev.brodino.summonmounts.network.Packets;
 import net.minecraft.advancement.criterion.Criteria;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.attribute.EntityAttributeInstance;
+import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.passive.AbstractHorseEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -57,13 +60,23 @@ public class Mount implements PositionHelper {
         }
         NbtCompound nbt = nbtCompound.getCompound(SummonMounts.MOD_ID);
 
-        EntityType<?> entityType = Registry.ENTITY_TYPE.get(new Identifier(nbt.getString("type")));
+        String entityId = nbt.getString("type");
+        EntityType<?> entityType = Registry.ENTITY_TYPE.get(new Identifier(entityId));
         Entity entity = entityType.create(player.getWorld());
         if (!(entity instanceof AbstractHorseEntity abstractHorseEntity)) {
             return Optional.empty();
         }
 
-        applyNbtToEntity(nbt, abstractHorseEntity);
+        Optional<MountEntry> mountEntry = SummonMounts.CONFIG.getData().mounts
+            .stream()
+            .filter(entry -> entry.id.equals(entityId))
+            .findFirst();
+
+        if (mountEntry.isEmpty()) {
+            return Optional.empty();
+        }
+
+        applyNbtToEntity(nbt, abstractHorseEntity, mountEntry.get().speed);
 
         return Optional.of(new Mount(player, abstractHorseEntity, stack));
     }
@@ -132,7 +145,7 @@ public class Mount implements PositionHelper {
         return nbt;
     }
 
-    private static void applyNbtToEntity(NbtCompound stackNbt, AbstractHorseEntity entity) {
+    private static void applyNbtToEntity(NbtCompound stackNbt, AbstractHorseEntity entity, double speed) {
         NbtCompound mountNbt = new NbtCompound();
         entity.writeNbt(mountNbt);
 
@@ -143,6 +156,11 @@ public class Mount implements PositionHelper {
         if (stackNbt.contains("Variant")) mountNbt.put("Variant", stackNbt.get("Variant"));
         if (stackNbt.contains("Tame")) mountNbt.putBoolean("Tame", stackNbt.getBoolean("Tame"));
         if (stackNbt.contains("Owner")) mountNbt.putUuid("Owner", stackNbt.getUuid("Owner"));
+
+        EntityAttributeInstance instance = entity.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED);
+        if (instance != null) {
+            instance.setBaseValue(speed);
+        }
 
         entity.readNbt(mountNbt);
     }
