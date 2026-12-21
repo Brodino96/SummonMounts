@@ -29,28 +29,28 @@ public class ConfigType {
         put(OcarinaTypes.SUPERIOR, 8.0F);
     }};
     public List<MountEntry> mounts = List.of(
-            new MountEntry("minecraft:donkey", OcarinaTypes.INFERIOR),
+            new MountEntry("minecraft:donkey", OcarinaTypes.INFERIOR, 0.18000000715255737F),
 
-            new MountEntry("minecraft:mule", OcarinaTypes.LESSER),
-            new MountEntry("minecraft:llama", OcarinaTypes.LESSER),
+            new MountEntry("minecraft:mule", OcarinaTypes.LESSER, 0.2200000137090683F),
+            new MountEntry("minecraft:llama", OcarinaTypes.LESSER, 0.2200000137090683F),
 
-            new MountEntry("minecraft:horse", OcarinaTypes.MEDIUM),
+            new MountEntry("minecraft:horse", OcarinaTypes.MEDIUM, 0.25999999046325684F),
 
-            new MountEntry("mythicmounts:acencia", OcarinaTypes.GREATER),
-            new MountEntry("mythicmounts:archelon", OcarinaTypes.GREATER),
-            new MountEntry("mythicmounts:courierbird", OcarinaTypes.GREATER),
-            new MountEntry("mythicmounts:direwolf", OcarinaTypes.GREATER),
-            new MountEntry("mythicmounts:geckotoalizard", OcarinaTypes.GREATER),
-            new MountEntry("mythicmounts:nightmare", OcarinaTypes.GREATER),
-            new MountEntry("mythicmounts:nudibranch", OcarinaTypes.GREATER),
-            new MountEntry("mythicmounts:ridinglizard", OcarinaTypes.GREATER),
+            new MountEntry("mythicmounts:acencia", OcarinaTypes.GREATER, 0.3100000023841858F),
+            new MountEntry("mythicmounts:archelon", OcarinaTypes.GREATER, 0.3100000023841858F),
+            new MountEntry("mythicmounts:courierbird", OcarinaTypes.GREATER, 0.3100000023841858F),
+            new MountEntry("mythicmounts:direwolf", OcarinaTypes.GREATER, 0.3100000023841858F),
+            new MountEntry("mythicmounts:geckotoalizard", OcarinaTypes.GREATER, 0.3100000023841858F),
+            new MountEntry("mythicmounts:nightmare", OcarinaTypes.GREATER, 0.3100000023841858F),
+            new MountEntry("mythicmounts:nudibranch", OcarinaTypes.GREATER, 0.3100000023841858F),
+            new MountEntry("mythicmounts:ridinglizard", OcarinaTypes.GREATER, 0.3100000023841858F),
 
-            new MountEntry("mythicmounts:colelytra", OcarinaTypes.SUPERIOR),
-            new MountEntry("mythicmounts:dragon", OcarinaTypes.SUPERIOR),
-            new MountEntry("mythicmounts:firebird", OcarinaTypes.SUPERIOR),
-            new MountEntry("mythicmounts:griffon", OcarinaTypes.SUPERIOR),
-            new MountEntry("mythicmounts:moth", OcarinaTypes.SUPERIOR),
-            new MountEntry("mythicmounts:netherbat", OcarinaTypes.SUPERIOR)
+            new MountEntry("mythicmounts:colelytra", OcarinaTypes.SUPERIOR, 0.3100000023841858F),
+            new MountEntry("mythicmounts:dragon", OcarinaTypes.SUPERIOR, 0.3100000023841858F),
+            new MountEntry("mythicmounts:firebird", OcarinaTypes.SUPERIOR, 0.3100000023841858F),
+            new MountEntry("mythicmounts:griffon", OcarinaTypes.SUPERIOR, 0.3100000023841858F),
+            new MountEntry("mythicmounts:moth", OcarinaTypes.SUPERIOR, 0.3100000023841858F),
+            new MountEntry("mythicmounts:netherbat", OcarinaTypes.SUPERIOR, 0.3100000023841858F)
     );
     public IntegrationConfig integrations = new IntegrationConfig();
 }
