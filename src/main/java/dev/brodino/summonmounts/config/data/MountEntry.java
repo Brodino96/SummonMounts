@@ -6,9 +6,9 @@ public class MountEntry {
 
     public String id;
     public OcarinaTypes ocarina;
-    public float speed;
+    public double speed;
 
-    public MountEntry(String id, OcarinaTypes ocarina, float speed) {
+    public MountEntry(String id, OcarinaTypes ocarina, double speed) {
         this.id = id;
         this.ocarina = ocarina;
         this.speed = speed;

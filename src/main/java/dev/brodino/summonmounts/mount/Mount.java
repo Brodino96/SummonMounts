@@ -145,7 +145,7 @@ public class Mount implements PositionHelper {
         return nbt;
     }
 
-    private static void applyNbtToEntity(NbtCompound stackNbt, AbstractHorseEntity entity, float speed) {
+    private static void applyNbtToEntity(NbtCompound stackNbt, AbstractHorseEntity entity, double speed) {
         NbtCompound mountNbt = new NbtCompound();
         entity.writeNbt(mountNbt);
 
