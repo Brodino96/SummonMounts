@@ -6,11 +6,13 @@ public class MountEntry {
 
     public String id;
     public OcarinaTypes ocarina;
+    public float health;
     public double speed;
 
-    public MountEntry(String id, OcarinaTypes ocarina, double speed) {
+    public MountEntry(String id, OcarinaTypes ocarina) {
         this.id = id;
         this.ocarina = ocarina;
-        this.speed = speed;
+        this.health = ocarina.getDefaultMaxHealth();
+        this.speed = ocarina.getDefaultSpeed();
     }
 }

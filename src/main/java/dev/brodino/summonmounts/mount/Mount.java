@@ -76,7 +76,7 @@ public class Mount implements PositionHelper {
             return Optional.empty();
         }
 
-        applyNbtToEntity(nbt, abstractHorseEntity, mountEntry.get().speed);
+        applyNbtToEntity(nbt, abstractHorseEntity, mountEntry.get());
 
         return Optional.of(new Mount(player, abstractHorseEntity, stack));
     }
@@ -145,7 +145,13 @@ public class Mount implements PositionHelper {
         return nbt;
     }
 
-    private static void applyNbtToEntity(NbtCompound stackNbt, AbstractHorseEntity entity, double speed) {
+    private static void applyNbtToEntity(NbtCompound stackNbt, AbstractHorseEntity entity, MountEntry config) {
+
+        EntityAttributeInstance speedInstance = entity.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED);
+        EntityAttributeInstance healthInstance = entity.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
+        if (speedInstance != null) speedInstance.setBaseValue(config.speed);
+        if (healthInstance != null) healthInstance.setBaseValue(config.health);
+
         NbtCompound mountNbt = new NbtCompound();
         entity.writeNbt(mountNbt);
 
@@ -157,10 +163,7 @@ public class Mount implements PositionHelper {
         if (stackNbt.contains("Tame")) mountNbt.putBoolean("Tame", stackNbt.getBoolean("Tame"));
         if (stackNbt.contains("Owner")) mountNbt.putUuid("Owner", stackNbt.getUuid("Owner"));
 
-        EntityAttributeInstance instance = entity.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED);
-        if (instance != null) {
-            instance.setBaseValue(speed);
-        }
+        mountNbt.putFloat("Health", config.health);
 
         entity.readNbt(mountNbt);
     }
