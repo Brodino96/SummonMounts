@@ -10,6 +10,20 @@ base {
     archivesName = project.archives_base_name
 }
 
+loom {
+
+    runs {
+        client {
+            client()
+            runDir = "run/client"
+        }
+
+        server {
+            server()
+            runDir = "run/server"
+        }
+    }
+}
 
 fabricApi {
     configureDataGeneration {
